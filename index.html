@@ -587,7 +587,7 @@
       gap: 14px;
     }
     .kpi-grid-6 {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     @media (min-width: 480px) {
       .kpi-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -597,7 +597,7 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
     @media (min-width: 900px) {
@@ -605,15 +605,15 @@
     }
     .grid-3-asym {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
     @media (min-width: 960px) {
-      .grid-3-asym { grid-template-columns: 1.65fr 1fr; }
+      .grid-3-asym { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
     }
     .grid-charts-2 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
     @media (min-width: 768px) {
@@ -624,12 +624,20 @@
     }
     .grid-accounts {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: minmax(56px, 1fr);
       gap: 12px;
     }
     @media (min-width: 640px) and (max-width: 899px), (min-width: 1280px) {
       .grid-accounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-grid > *,
+    .grid-2 > *,
+    .grid-3-asym > *,
+    .grid-charts-2 > *,
+    .grid-accounts > * {
+      min-width: 0;
+      max-width: 100%;
     }
     .metric-cols-3 {
       display: grid;
@@ -780,7 +788,7 @@
     html.dark .badge-shopee { background: rgba(238, 77, 45, 0.22); color: #fed7aa; border-color: rgba(251, 146, 60, 0.45); }
 
     /* Tables */
-    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th {
       font-size: 11px;
@@ -1253,15 +1261,97 @@
         gap: 12px;
       }
       .page-title {
-        font-size: 19px;
+        font-size: clamp(16px, 4.7vw, 19px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .card h3 {
+        font-size: clamp(13px, 3.65vw, 15.5px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .card h4 {
+        font-size: clamp(10.8px, 2.95vw, 12.5px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .badge {
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 10px;
+        padding: 2.5px 7px;
+        flex-shrink: 0;
+      }
+      .btn {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        flex-shrink: 0;
+      }
+      .btn-sm {
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+      .quick-bar .btn {
+        font-size: 12.5px;
+        padding: 10px 12px;
+        min-height: 42px;
       }
       .daily-strip {
         padding: 15px 16px;
         gap: 12px;
       }
+      .daily-strip-head-meta {
+        min-width: 0;
+        flex: 1;
+      }
+      .daily-strip-top-row {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        min-width: 0;
+      }
+      #strip-full-date {
+        font-size: clamp(11px, 3vw, 12.5px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        flex: 1;
+      }
+      #strip-cycle-meta {
+        font-size: clamp(10.5px, 2.8vw, 12px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .daily-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+      }
+      .daily-metrics > div {
+        min-width: 0;
+      }
+      .daily-metrics > div > div:first-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 9.5px !important;
+      }
+      #strip-safe-sub {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .daily-metrics > div:nth-child(3) {
         grid-column: 1 / -1;
@@ -1310,17 +1400,220 @@
         max-width: calc(100vw - 24px);
       }
 
+      /* Single-Line Short Titles, Labels, KPI Notes, Legend & Report Headers */
+      .kpi-grid .card > div:first-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 10.5px !important;
+      }
+      #kpi-ops-assets, #kpi-income-split, #kpi-surplus, #kpi-expense-sub,
+      #kpi-budget-cap, #kpi-cc-avail, #kpi-sp-tenor {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: clamp(10.5px, 2.85vw, 11.5px) !important;
+      }
+      .dash-budget-ref-strip {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 6px !important;
+      }
+      .dash-budget-ref-strip > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .dash-budget-ref-strip > div > span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dash-budget-ref-strip > div > strong {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #dash-cycle-badge, #dash-cycle-end-note {
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cc-card h3, .spinjam-card h3 {
+        font-size: clamp(14.5px, 4vw, 17px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .spinjam-subtitle {
+        font-size: clamp(9.5px, 2.55vw, 11.5px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cal-legend {
+        width: 100%;
+        gap: 4px;
+        flex-wrap: nowrap;
+      }
+      .cal-legend-item {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        padding: 4px 5px;
+        font-size: clamp(8.5px, 2.45vw, 10.5px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        gap: 4px;
+      }
+      #cal-selected-title {
+        font-size: clamp(13px, 3.6vw, 15px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rep-top-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px !important;
+      }
+      .rep-header-row {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      .rep-title-wrap {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .rep-eyebrow {
+        font-size: 10px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #rep-title {
+        font-size: clamp(11px, 3.02vw, 15px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+      .rep-owner {
+        font-size: 11.5px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rep-status-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        text-align: left !important;
+      }
+      #rep-savings-rate {
+        margin-top: 0 !important;
+        font-size: 11px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #rep-inc-split, #rep-gaji-eval {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: clamp(10.5px, 2.85vw, 12.5px) !important;
+      }
+      .rep-gaji-strip > div {
+        min-width: 0;
+      }
+      .rep-gaji-strip > div > span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 10.5px !important;
+      }
+      .cc-report-box > div,
+      .spinjam-report-box > div {
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 12px !important;
+      }
+      .cc-report-box > div > span,
+      .spinjam-report-box > div > span {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cc-report-box > div > strong,
+      .spinjam-report-box > div > strong {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .wallet-card > div:first-child {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+      .wallet-card > div:first-child > div:first-child > div {
+        flex-wrap: nowrap !important;
+      }
+      .wallet-card > div:first-child > div:first-child > div > span:first-child {
+        font-size: 13.5px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wallet-card .badge {
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+      .spinjam-card > div:first-child > div {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        min-width: 0;
+      }
+      .spinjam-card > div:first-child > div > span:first-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .budget-summary-title {
+        font-size: clamp(10.8px, 2.95vw, 14px) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #budget-cycle-badge, #budget-salary-ceiling-note, #budget-variance-note {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 11px !important;
+      }
+
       /* Laporan Akhir Bulan: Stacked 2-Row Card Table */
       .rep-budget-wrap {
-        overflow-x: visible;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
       }
-      .rep-budget-table,
-      .rep-budget-table thead,
-      .rep-budget-table tbody,
-      .rep-budget-table tr,
-      .rep-budget-table td {
+      .rep-budget-table {
         display: block;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        table-layout: fixed;
       }
       .rep-budget-table thead {
         display: none;
@@ -1329,64 +1622,96 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
       .rep-budget-table tr {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
         grid-template-areas:
           "cat diff"
           "target real";
-        gap: 6px 10px;
-        align-items: baseline;
+        gap: 8px 10px;
+        align-items: start;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         padding: 12px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
+        overflow: hidden;
       }
       .rep-budget-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
         padding: 0;
         border-bottom: none;
-        width: auto;
       }
       .rep-budget-table .rep-col-cat {
         grid-area: cat;
         font-size: 13px;
         font-weight: 700;
+        line-height: 1.35;
         min-width: 0;
+        max-width: 100%;
         overflow-wrap: anywhere;
+        word-break: break-word;
       }
       .rep-budget-table .rep-col-diff {
         grid-area: diff;
+        width: auto;
+        justify-self: end;
         text-align: right;
         font-size: 13px;
         font-weight: 800;
         white-space: nowrap;
+        flex-shrink: 0;
+        max-width: 100%;
       }
       .rep-budget-table .rep-col-target {
         grid-area: target;
         text-align: left;
-        font-size: 11.5px;
+        font-size: 12px;
         color: var(--text-muted);
+        min-width: 0;
       }
       .rep-budget-table .rep-col-real {
         grid-area: real;
+        width: auto;
+        justify-self: end;
         text-align: right;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 700;
         color: var(--text-main);
+        min-width: 0;
       }
       .rep-budget-table .rep-col-status {
         display: none;
       }
-      .rep-m-lbl {
-        display: inline;
+      .rep-budget-table .rep-m-lbl {
+        display: block;
+        font-size: 10.5px;
         font-weight: 600;
         color: var(--text-muted);
+        margin-bottom: 1px;
+      }
+      .rep-budget-table .idr-amt {
+        display: inline-block;
+        max-width: 100%;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
 
       /* Dashboard Recent Transactions Mobile Card List */
       .recent-tx-wrap {
-        overflow-x: visible;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
       }
       .recent-tx-table thead { display: none; }
       .recent-tx-table,
@@ -1395,19 +1720,25 @@
         flex-direction: column;
         gap: 10px;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
       .recent-tx-table tr {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
         grid-template-areas:
           "date amt"
           "desc desc"
           "acc acc";
         gap: 4px 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         padding: 12px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
+        overflow: hidden;
       }
       .recent-tx-table tr.table-empty-row {
         display: block;
@@ -1415,19 +1746,24 @@
       .recent-tx-table td {
         padding: 0;
         border-bottom: none;
+        min-width: 0;
+        max-width: 100%;
       }
       .recent-tx-table .rtx-date { grid-area: date; font-size: 11.5px; color: var(--text-muted); align-self: center; }
-      .recent-tx-table .rtx-amt { grid-area: amt; text-align: right; font-weight: 800; font-size: 13.5px; }
-      .recent-tx-table .rtx-desc { grid-area: desc; min-width: 0; overflow-wrap: anywhere; }
-      .recent-tx-table .rtx-acc { grid-area: acc; font-size: 11.5px; color: var(--text-muted); }
+      .recent-tx-table .rtx-amt { grid-area: amt; justify-self: end; text-align: right; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+      .recent-tx-table .rtx-desc { grid-area: desc; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+      .recent-tx-table .rtx-acc { grid-area: acc; font-size: 11.5px; color: var(--text-muted); overflow-wrap: anywhere; }
 
       /* Riwayat Transaksi (Jurnal) Mobile Card List */
       .jurnal-card-wrap {
         padding: 12px !important;
-        overflow: visible !important;
+        overflow: hidden !important;
       }
       .jurnal-table-wrap {
-        overflow-x: visible;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
       }
       .jurnal-table thead { display: none; }
       .jurnal-table,
@@ -1436,10 +1772,12 @@
         flex-direction: column;
         gap: 10px;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
       .jurnal-table tr {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
         grid-template-areas:
           "date jenis"
           "note amt"
@@ -1447,10 +1785,14 @@
           "act act";
         gap: 6px 10px;
         align-items: center;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         padding: 12px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
+        overflow: hidden;
       }
       .jurnal-table tr.table-empty-row {
         display: block;
@@ -1459,22 +1801,26 @@
         padding: 0;
         border-bottom: none;
         min-width: 0;
+        max-width: 100%;
       }
       .jurnal-table .j-date { grid-area: date; }
-      .jurnal-table .j-jenis { grid-area: jenis; text-align: right; }
-      .jurnal-table .j-note { grid-area: note; font-weight: 700; overflow-wrap: anywhere; }
-      .jurnal-table .j-amt { grid-area: amt; text-align: right; font-size: 14px; font-weight: 800; }
-      .jurnal-table .j-cat { grid-area: cat; font-size: 11.5px; }
-      .jurnal-table .j-acc { grid-area: acc; text-align: right; font-size: 11.5px; color: var(--text-muted); }
+      .jurnal-table .j-jenis { grid-area: jenis; justify-self: end; text-align: right; }
+      .jurnal-table .j-note { grid-area: note; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }
+      .jurnal-table .j-amt { grid-area: amt; justify-self: end; text-align: right; font-size: 14px; font-weight: 800; white-space: nowrap; }
+      .jurnal-table .j-cat { grid-area: cat; font-size: 11.5px; overflow-wrap: anywhere; }
+      .jurnal-table .j-acc { grid-area: acc; justify-self: end; text-align: right; font-size: 11.5px; color: var(--text-muted); }
       .jurnal-table .j-act { grid-area: act; padding-top: 8px; border-top: 1px dashed var(--border-color); display: flex; justify-content: flex-end; }
 
       /* Tab Anggaran Mobile Card List */
       .budget-card-wrap {
         padding: 12px !important;
-        overflow: visible !important;
+        overflow: hidden !important;
       }
       .budget-table-wrap {
-        overflow-x: visible;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
       }
       .budget-table thead { display: none; }
       .budget-table,
@@ -1483,6 +1829,8 @@
         flex-direction: column;
         gap: 10px;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
       .budget-table tr {
         display: grid;
@@ -1493,18 +1841,23 @@
           "spent rem";
         gap: 8px 10px;
         align-items: center;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         padding: 12px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
+        overflow: hidden;
       }
       .budget-table td {
         padding: 0;
         border-bottom: none;
         min-width: 0;
+        max-width: 100%;
       }
-      .budget-table .b-cat { grid-area: cat; overflow-wrap: anywhere; }
-      .budget-table .b-status { grid-area: status; text-align: right; font-size: 11.5px; }
+      .budget-table .b-cat { grid-area: cat; overflow-wrap: anywhere; word-break: break-word; }
+      .budget-table .b-status { grid-area: status; justify-self: end; text-align: right; font-size: 11.5px; }
       .budget-table .b-input { grid-area: input; }
       .budget-table .b-input .budget-edit-input {
         width: 100% !important;
@@ -1634,13 +1987,13 @@
 
       <!-- Live Daily Strip -->
       <div class="daily-strip">
-        <div style="display:flex; align-items:center; gap:14px;">
+        <div style="display:flex; align-items:center; gap:14px; min-width:0;">
           <div class="date-badge">
             <span id="strip-day" style="font-size:16px; font-weight:800; line-height:1;">19</span>
             <span id="strip-mon" style="font-size:9px; font-weight:800; text-transform:uppercase; margin-top:2px;">NOV</span>
           </div>
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="daily-strip-head-meta">
+            <div class="daily-strip-top-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span class="badge badge-emerald">Tracker Hari Ini</span>
               <span id="strip-full-date" style="font-size:12.5px; color:#cbd5e1; font-weight:600;">-</span>
             </div>
@@ -1703,16 +2056,16 @@
       <!-- Priority: 8 Sumber Keuangan & Aset + Realisasi Anggaran Siklus -->
       <div class="grid-2" style="align-items:stretch;">
         <div class="card" style="display:flex; flex-direction:column;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px;">
-            <h3 style="font-size:16px; font-weight:800;">8 Sumber Keuangan &amp; Aset</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px; min-width:0;">
+            <h3 style="font-size:16px; font-weight:800; min-width:0; flex:1;">8 Sumber Keuangan &amp; Aset</h3>
             <button type="button" class="btn btn-sm btn-ghost" data-action="switch-tab" data-tab="akun">Detail</button>
           </div>
           <div id="dash-accounts-grid" class="grid-accounts tabular" style="flex:1;"></div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:10px;">
-            <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:10px; min-width:0;">
+            <div style="min-width:0; flex:1;">
               <h3 style="font-size:16px; font-weight:800;">Realisasi Anggaran Siklus</h3>
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:5px;">
                 <span id="dash-cycle-badge" class="badge badge-indigo">Mulai - &bull; Hari ke-1</span>
@@ -1721,7 +2074,7 @@
             </div>
             <button type="button" class="btn btn-sm btn-ghost" data-action="switch-tab" data-tab="budget">Edit Target</button>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap:8px; background:var(--bg-subtle); padding:10px 12px; border-radius:11px; border:1px solid var(--border-color); margin-bottom:14px;" class="tabular">
+          <div class="dash-budget-ref-strip tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap:8px; background:var(--bg-subtle); padding:10px 12px; border-radius:11px; border:1px solid var(--border-color); margin-bottom:14px;">
             <div>
               <span style="font-size:10.5px; color:var(--text-muted); font-weight:700; display:block;">Gaji (Acuan Anggaran)</span>
               <strong id="dash-inc-gaji" style="font-size:13.5px; color:#10b981;">Rp 0</strong>
@@ -1790,7 +2143,7 @@
               <span id="sp-ratio-label" class="text-shopee" style="font-size:18px; font-weight:800;">0/12</span>
             </div>
             <h3 style="font-size:17px; font-weight:800; margin-top:10px;">MacBook Air M1 (12 Bulan)</h3>
-            <p style="font-size:12px; color:var(--text-muted);">Angsuran Tetap: <strong class="idr-amt">Rp 912.000 / bulan</strong> &bull; Total Kewajiban: <span class="idr-amt">Rp 10.944.000</span></p>
+            <p class="spinjam-subtitle" style="font-size:12px; color:var(--text-muted);">Angsuran Tetap: <strong class="idr-amt">Rp 912.000 / bulan</strong> &bull; Total Kewajiban: <span class="idr-amt">Rp 10.944.000</span></p>
 
             <div class="progress-track" style="margin-top:14px;">
               <div id="sp-bar" class="progress-fill" style="width:0%; background:#ee4d2d;"></div>
@@ -1966,20 +2319,20 @@
     <section id="tab-laporan" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
       <div class="card no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <h3 style="font-size:16px; font-weight:800;">Laporan Keuangan Siklus Anggaran</h3>
-        <div style="display:flex; gap:8px;">
+        <div class="rep-top-actions" style="display:flex; gap:8px;">
           <button type="button" class="btn btn-ghost" data-action="export-csv">Unduh CSV</button>
           <button type="button" class="btn btn-dark" data-action="print-report">Cetak / Simpan PDF</button>
         </div>
       </div>
 
       <div class="card" style="display:flex; flex-direction:column; gap:20px;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-color); padding-bottom:14px;">
-          <div>
-            <div style="font-size:11px; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.06em;">FinFlow Pro &bull; Laporan Siklus Gajian</div>
+        <div class="rep-header-row" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-color); padding-bottom:14px;">
+          <div class="rep-title-wrap">
+            <div class="rep-eyebrow" style="font-size:11px; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.06em;">FinFlow Pro &bull; Laporan Siklus Gajian</div>
             <h2 id="rep-title" style="font-size:20px; font-weight:800; margin-top:2px;">Laporan Siklus Ini</h2>
-            <p style="font-size:12px; color:var(--text-muted);">Pemilik Akun: Samuel Raskita Sitepu</p>
+            <p class="rep-owner" style="font-size:12px; color:var(--text-muted);">Pemilik Akun: Samuel Raskita Sitepu</p>
           </div>
-          <div style="text-align:right;">
+          <div class="rep-status-wrap" style="text-align:right;">
             <span id="rep-status-badge" class="badge badge-emerald">Status: Sehat</span>
             <div id="rep-savings-rate" style="font-size:12px; color:var(--text-muted); margin-top:4px;" class="tabular">Rasio Surplus: 0%</div>
           </div>
@@ -2005,7 +2358,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap:10px; background:var(--bg-subtle); padding:12px 14px; border-radius:12px; border:1px solid var(--border-color);" class="tabular">
+        <div class="rep-gaji-strip tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap:10px; background:var(--bg-subtle); padding:12px 14px; border-radius:12px; border:1px solid var(--border-color);">
           <div>
             <span style="font-size:11px; color:var(--text-muted); font-weight:700; display:block;">Pemasukan Gaji (Acuan Anggaran)</span>
             <strong id="rep-inc-gaji" style="font-size:14px; color:#10b981;">Rp 0</strong>
@@ -2066,8 +2419,8 @@
     <section id="tab-budget" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
       <div class="card" style="display:flex; flex-direction:column; gap:14px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <h4 style="font-size:14.5px; font-weight:800;">Ringkasan Pemasukan &amp; Penyesuaian Anggaran (Acuan: Gaji)</h4>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; max-width:100%;">
+            <h4 class="budget-summary-title" style="font-size:14.5px; font-weight:800;">Ringkasan Pemasukan &amp; Penyesuaian Anggaran (Acuan: Gaji)</h4>
             <span id="budget-cycle-badge" class="badge badge-indigo">Mulai -</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-action="sync-budget-salary">Sesuaikan Anggaran ke Gaji</button>
