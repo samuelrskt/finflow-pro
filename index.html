@@ -91,13 +91,13 @@
     html.dark {
       --bg-app: #020617;
       --bg-surface: #0f172a;
-      --bg-subtle: #1e293b;
+      --bg-subtle: #162032;
       --bg-sidebar: #090d16;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-color: #1e293b;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+      --border-color: #29364a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -435,23 +435,58 @@
     /* KPI Highlight Cards */
     .kpi-card-emerald {
       border-top: 4px solid #10b981;
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-surface) 55%);
+      border-color: #d1fae5;
+      border-top-color: #10b981;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, var(--bg-surface) 58%);
     }
     .kpi-card-indigo {
       border-top: 4px solid #4f46e5;
-      background: linear-gradient(180deg, rgba(79, 70, 229, 0.08) 0%, var(--bg-surface) 55%);
+      border-color: #e0e7ff;
+      border-top-color: #4f46e5;
+      background: linear-gradient(180deg, rgba(79, 70, 229, 0.08) 0%, var(--bg-surface) 58%);
     }
     .kpi-card-amber {
       border-top: 4px solid #f59e0b;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--bg-surface) 55%);
+      border-color: #fde68a;
+      border-top-color: #f59e0b;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, var(--bg-surface) 58%);
     }
     .kpi-card-rose {
       border-top: 4px solid #f43f5e;
-      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08) 0%, var(--bg-surface) 55%);
+      border-color: #fecdd3;
+      border-top-color: #f43f5e;
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08) 0%, var(--bg-surface) 58%);
     }
     .kpi-card-shopee {
       border-top: 4px solid #ee4d2d;
+      border-color: #fed7aa;
+      border-top-color: #ee4d2d;
       background: linear-gradient(180deg, rgba(238, 77, 45, 0.1) 0%, var(--bg-surface) 58%);
+    }
+    html.dark .kpi-card-emerald {
+      border-color: rgba(16, 185, 129, 0.3);
+      border-top-color: #10b981;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, var(--bg-surface) 62%);
+    }
+    html.dark .kpi-card-indigo {
+      border-color: rgba(99, 102, 241, 0.34);
+      border-top-color: #6366f1;
+      background: linear-gradient(180deg, rgba(79, 70, 229, 0.16) 0%, var(--bg-surface) 62%);
+    }
+    html.dark .kpi-card-amber {
+      border-color: rgba(245, 158, 11, 0.34);
+      border-top-color: #f59e0b;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.15) 0%, var(--bg-surface) 62%);
+    }
+    html.dark .kpi-card-rose {
+      border-color: rgba(244, 63, 94, 0.34);
+      border-top-color: #f43f5e;
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.15) 0%, var(--bg-surface) 62%);
+    }
+    html.dark .kpi-card-shopee {
+      border-color: rgba(238, 77, 45, 0.38);
+      border-top-color: #ee4d2d;
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.16) 0%, var(--bg-surface) 62%);
     }
     .text-shopee { color: #c23616; }
     html.dark .text-shopee { color: #ff8a65; }
@@ -491,15 +526,17 @@
     .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
     .btn-block { width: 100%; }
     .btn-edit-saldo {
-      width: 100%;
-      min-height: 42px;
-      padding: 10px 14px;
-      font-size: 13px;
+      width: auto;
+      min-height: 32px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      color: #065f46;
-      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      margin-left: auto;
+      flex-shrink: 0;
     }
     .btn-edit-saldo:hover {
       background: #10b981;
@@ -507,9 +544,9 @@
       border-color: #10b981;
     }
     html.dark .btn-edit-saldo {
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.45);
+      border-color: rgba(52, 211, 153, 0.38);
     }
     html.dark .btn-edit-saldo:hover {
       background: #10b981;
@@ -518,15 +555,17 @@
     }
 
     .btn-edit-cc {
-      width: 100%;
-      min-height: 42px;
-      padding: 10px 14px;
-      font-size: 13px;
+      width: auto;
+      min-height: 34px;
+      padding: 6px 14px;
+      font-size: 12px;
       font-weight: 700;
-      border-radius: 10px;
+      border-radius: 9px;
       background: rgba(245, 158, 11, 0.14);
       color: #92400e;
       border: 1px solid rgba(245, 158, 11, 0.45);
+      margin-left: auto;
+      flex-shrink: 0;
     }
     .btn-edit-cc:hover {
       background: #f59e0b;
@@ -646,15 +685,72 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
-    .jurnal-filters {
+    .jurnal-toolbar {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .jurnal-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .jurnal-toolbar-actions .badge {
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+    }
+    .jurnal-filters {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.35fr) minmax(150px, 1fr) minmax(175px, 1.15fr);
       gap: 10px;
-      flex: 1;
+      align-items: center;
+      flex: 1 1 520px;
       min-width: 0;
     }
-    .jurnal-filters input[type="text"] { max-width: 240px; }
-    .jurnal-filters select { max-width: 200px; }
+    .jurnal-filters input[type="text"],
+    .jurnal-filters select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .jurnal-filters select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 14px 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .jurnal-filters input[type="text"]:focus,
+    .jurnal-filters select:focus {
+      border-color: var(--border-color);
+      outline: none;
+    }
+    .jurnal-filters input[type="text"]:focus-visible,
+    .jurnal-filters select:focus-visible {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
     .budget-settings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
@@ -690,56 +786,186 @@
     .cc-report-box {
       background: linear-gradient(145deg, #0f172a, #1e293b);
       color: #ffffff;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 13px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
     }
 
     /* Shopee SPinjam Card & Elements */
     .spinjam-card {
-      border: 1.5px solid rgba(238, 77, 45, 0.38);
-      background: linear-gradient(180deg, rgba(238, 77, 45, 0.06) 0%, var(--bg-surface) 38%);
+      border: 1px solid rgba(238, 77, 45, 0.34);
+      border-top: 4px solid #ee4d2d;
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.06) 0%, var(--bg-surface) 44%);
     }
     html.dark .spinjam-card {
-      border-color: rgba(251, 146, 60, 0.45);
-      background: linear-gradient(180deg, rgba(238, 77, 45, 0.14) 0%, var(--bg-surface) 42%);
+      border-color: rgba(251, 146, 60, 0.38);
+      border-top-color: #ee4d2d;
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.14) 0%, var(--bg-surface) 48%);
     }
     .spinjam-report-box {
-      background: rgba(238, 77, 45, 0.06);
-      border: 1px solid rgba(238, 77, 45, 0.35);
-      border-radius: 12px;
-      padding: 14px;
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.07) 0%, var(--bg-subtle) 100%);
+      border: 1px solid rgba(238, 77, 45, 0.32);
+      border-radius: 13px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     html.dark .spinjam-report-box {
-      background: rgba(238, 77, 45, 0.12);
+      background: linear-gradient(180deg, rgba(238, 77, 45, 0.16) 0%, #162032 100%);
       border-color: rgba(251, 146, 60, 0.42);
+    }
+
+    /* Laporan Akhir Bulan Palette & Surfaces */
+    .rep-kpi-card {
+      background: var(--bg-subtle);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--border-color);
+    }
+    .rep-kpi-card.rep-kpi-emerald { border-left-color: #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), var(--bg-subtle)); }
+    .rep-kpi-card.rep-kpi-rose { border-left-color: #f43f5e; background: linear-gradient(135deg, rgba(244, 63, 94, 0.07), var(--bg-subtle)); }
+    .rep-kpi-card.rep-kpi-sky { border-left-color: #0284c7; background: linear-gradient(135deg, rgba(2, 132, 199, 0.07), var(--bg-subtle)); }
+    .rep-kpi-card.rep-kpi-indigo { border-left-color: #4f46e5; background: linear-gradient(135deg, rgba(79, 70, 229, 0.07), var(--bg-subtle)); }
+    html.dark .rep-kpi-card {
+      border-color: var(--border-color);
+    }
+    html.dark .rep-kpi-card.rep-kpi-emerald { border-left-color: #34d399; background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), var(--bg-subtle)); }
+    html.dark .rep-kpi-card.rep-kpi-rose { border-left-color: #fb7185; background: linear-gradient(135deg, rgba(244, 63, 94, 0.13), var(--bg-subtle)); }
+    html.dark .rep-kpi-card.rep-kpi-sky { border-left-color: #38bdf8; background: linear-gradient(135deg, rgba(14, 165, 233, 0.13), var(--bg-subtle)); }
+    html.dark .rep-kpi-card.rep-kpi-indigo { border-left-color: #818cf8; background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), var(--bg-subtle)); }
+
+    .rep-gaji-strip {
+      border: 1px solid #cbd5e1 !important;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.05), var(--bg-subtle) 55%) !important;
+    }
+    html.dark .rep-gaji-strip {
+      border-color: var(--border-color) !important;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), var(--bg-subtle) 60%) !important;
+    }
+    .rep-pie-box {
+      background: var(--bg-subtle);
+      padding: 16px;
+      border-radius: 13px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    html.dark .rep-pie-box {
+      border-color: var(--border-color);
     }
 
     /* Wallet Card Enhancement */
     .wallet-card {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 12px;
+      border-color: #cbd5e1;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wallet-card:hover {
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+    html.dark .wallet-card {
+      border-color: var(--border-color);
+    }
+    html.dark .wallet-card:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .wallet-ident {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
     .wallet-num {
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
+      background: rgba(79, 70, 229, 0.08);
+      border: 1px solid rgba(79, 70, 229, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #4338ca;
       flex-shrink: 0;
+      margin-top: 1px;
+    }
+    html.dark .wallet-num {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.32);
+      color: #c7d2fe;
+    }
+    .wallet-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+    .wallet-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .wallet-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wallet-balance-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .wallet-balance-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .wallet-balance-val {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .wallet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .wallet-init-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .inline-edit-row {
       display: flex;
@@ -809,6 +1035,61 @@
       font-size: 13px;
     }
     tr:last-child td { border-bottom: none; }
+    .recent-tx-table th, .recent-tx-table td,
+    .jurnal-table th, .jurnal-table td { vertical-align: middle; }
+    .recent-tx-table tbody tr,
+    .jurnal-table tbody tr { transition: background-color 0.14s ease; }
+    .recent-tx-table tbody tr:hover,
+    .jurnal-table tbody tr:hover { background: rgba(148, 163, 184, 0.06); }
+    html.dark .recent-tx-table tbody tr:hover,
+    html.dark .jurnal-table tbody tr:hover { background: rgba(148, 163, 184, 0.08); }
+    .rtx-date, .j-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .rtx-note-title, .j-note-title {
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+    .rtx-meta-badges, .j-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .rtx-acc, .j-acc {
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+    .rtx-amt, .j-amt {
+      text-align: right;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .tx-amt-income { color: #059669; }
+    html.dark .tx-amt-income { color: #34d399; }
+    .tx-amt-expense { color: #e11d48; }
+    html.dark .tx-amt-expense { color: #fb7185; }
+    .tx-amt-transfer { color: #0284c7; }
+    html.dark .tx-amt-transfer { color: #38bdf8; }
+    .j-act {
+      text-align: center;
+      white-space: nowrap;
+    }
+    .j-act-btns {
+      display: inline-flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
     .rep-m-lbl, .mob-lbl { display: none; }
     .rep-col-cat { font-weight: 700; }
     .rep-col-target { text-align: right; color: var(--text-muted); }
@@ -1194,7 +1475,15 @@
       overflow-wrap: anywhere;
     }
 
-    /* Modals */
+    /* Modals & Scroll-Lock Safety */
+    body.modal-open {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1206,6 +1495,7 @@
       justify-content: center;
       padding: 16px;
       overscroll-behavior: contain;
+      touch-action: none;
       box-sizing: border-box;
     }
     .modal-box {
@@ -1222,6 +1512,8 @@
       flex-direction: column;
       margin: auto;
       box-shadow: var(--shadow-lg);
+      touch-action: pan-y;
+      overflow: hidden;
       box-sizing: border-box;
     }
     .modal-head {
@@ -1267,8 +1559,10 @@
       overflow-y: auto;
       overflow-x: clip;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
+      overscroll-behavior: contain;
       touch-action: pan-y;
+      scroll-padding-top: 16px;
+      scroll-padding-bottom: 100px;
       border-radius: 0 0 17px 17px;
       box-sizing: border-box;
     }
@@ -1545,14 +1839,27 @@
       .card-footer-row > .btn {
         width: 100%;
       }
-      .jurnal-filters {
+      .jurnal-toolbar {
         flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .jurnal-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
         width: 100%;
+        flex: none;
       }
       .jurnal-filters input[type="text"],
       .jurnal-filters select {
         max-width: 100% !important;
         width: 100%;
+        height: 42px;
+      }
+      .jurnal-toolbar-actions {
+        width: 100%;
+        justify-content: flex-start;
       }
       .cal-cell {
         width: 100%;
@@ -1674,12 +1981,6 @@
         line-height: 1.3;
         letter-spacing: -0.02em;
       }
-      .rep-owner {
-        font-size: 11.5px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
       .rep-status-wrap {
         display: flex;
         align-items: center;
@@ -1730,22 +2031,30 @@
         flex-shrink: 0;
         white-space: nowrap;
       }
-      .wallet-card > div:first-child {
-        flex-wrap: nowrap !important;
-        align-items: center !important;
+      .wallet-head {
+        gap: 10px;
       }
-      .wallet-card > div:first-child > div:first-child > div {
-        flex-wrap: nowrap !important;
+      .wallet-name {
+        font-size: 14px;
+        line-height: 1.3;
       }
-      .wallet-card > div:first-child > div:first-child > div > span:first-child {
-        font-size: 13.5px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .wallet-balance-val {
+        font-size: 15.5px;
       }
       .wallet-card .badge {
         font-size: 9.5px;
         padding: 2px 6px;
+      }
+      .wallet-footer {
+        padding-top: 9px;
+      }
+      .wallet-init-note {
+        font-size: 11px;
+      }
+      .btn-edit-saldo {
+        min-height: 31px;
+        padding: 5px 11px;
+        font-size: 11.5px;
       }
       .spinjam-card > div:first-child > div {
         flex-wrap: nowrap !important;
@@ -1900,11 +2209,12 @@
           "date amt"
           "desc desc"
           "acc acc";
-        gap: 4px 10px;
+        gap: 6px 10px;
+        align-items: center;
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        padding: 12px;
+        padding: 12px 13px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
@@ -1922,9 +2232,19 @@
       .recent-tx-table .rtx-date { grid-area: date; font-size: 11.5px; color: var(--text-muted); align-self: center; }
       .recent-tx-table .rtx-amt { grid-area: amt; justify-self: end; text-align: right; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
       .recent-tx-table .rtx-desc { grid-area: desc; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-      .recent-tx-table .rtx-acc { grid-area: acc; font-size: 11.5px; color: var(--text-muted); overflow-wrap: anywhere; }
+      .recent-tx-table .rtx-note-title { font-size: 13.5px; }
+      .recent-tx-table .rtx-acc {
+        grid-area: acc;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: var(--text-muted);
+        padding-top: 6px;
+        margin-top: 1px;
+        border-top: 1px dashed var(--border-color);
+        overflow-wrap: anywhere;
+      }
 
-      /* Riwayat Transaksi (Jurnal) Mobile Card List */
+      /* Riwayat Transaksi (Jurnal) Mobile Card List — Unified with Aktivitas Transaksi Terakhir */
       .jurnal-card-wrap {
         padding: 12px !important;
         overflow: hidden !important;
@@ -1949,16 +2269,16 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, auto);
         grid-template-areas:
-          "date jenis"
-          "note amt"
-          "cat acc"
-          "act act";
-        gap: 6px 10px;
+          "date amt"
+          "desc desc"
+          "acc act";
+        row-gap: 7px;
+        column-gap: 0;
         align-items: center;
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        padding: 12px;
+        padding: 12px 13px;
         border-radius: 12px;
         background: var(--bg-subtle);
         border: 1px solid var(--border-color);
@@ -1973,26 +2293,79 @@
         min-width: 0;
         max-width: 100%;
       }
-      .jurnal-table .j-date { grid-area: date; }
-      .jurnal-table .j-jenis { grid-area: jenis; justify-self: end; text-align: right; }
-      .jurnal-table .j-note { grid-area: note; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }
-      .jurnal-table .j-amt { grid-area: amt; justify-self: end; text-align: right; font-size: 14px; font-weight: 800; white-space: nowrap; }
-      .jurnal-table .j-cat { grid-area: cat; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 11.5px; overflow-wrap: anywhere; }
-      .jurnal-table .j-acc { grid-area: acc; justify-self: end; text-align: right; font-size: 11.5px; color: var(--text-muted); }
-      .jurnal-table .j-act { grid-area: act; padding-top: 8px; border-top: 1px dashed var(--border-color); display: flex; justify-content: flex-end; }
+      .jurnal-table .j-date {
+        grid-area: date;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        align-self: center;
+        padding-right: 10px;
+      }
+      .jurnal-table .j-amt {
+        grid-area: amt;
+        justify-self: end;
+        text-align: right;
+        font-size: 13.5px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .jurnal-table .j-desc {
+        grid-area: desc;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .jurnal-table .j-note-title {
+        font-size: 13.5px;
+      }
+      .jurnal-table .j-acc {
+        grid-area: acc;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 3px;
+        align-self: stretch;
+        text-align: left;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: var(--text-muted);
+        padding-top: 8px;
+        padding-right: 10px;
+        margin-top: 1px;
+        border-top: 1px dashed var(--border-color);
+        overflow-wrap: anywhere;
+      }
+      .jurnal-table .j-act {
+        grid-area: act;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        align-self: stretch;
+        padding-top: 8px;
+        margin-top: 1px;
+        border-top: 1px dashed var(--border-color);
+      }
+      .jurnal-table .j-act .btn-sm {
+        padding: 5px 10px;
+        font-size: 11px;
+        min-height: 30px;
+      }
 
       /* Mobile / iPhone Modal Fixes (<= 640px) */
       .modal-backdrop {
+        top: var(--vv-top, 0px);
+        height: var(--vv-height, 100vh);
+        height: var(--vv-height, 100dvh);
+        bottom: auto;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
       }
       .modal-box {
         width: 100%;
         max-width: 100%;
-        max-height: var(--modal-max-h, calc(100vh - 24px));
-        max-height: var(--modal-max-h, calc(100dvh - 24px));
+        max-height: var(--modal-max-h, calc(100vh - 16px));
+        max-height: var(--modal-max-h, calc(100dvh - 16px));
         margin: auto 0;
         border-radius: 16px;
       }
@@ -2004,8 +2377,9 @@
         font-size: clamp(14px, 4vw, 15.5px) !important;
       }
       .modal-body {
-        padding: 15px 16px calc(16px + env(safe-area-inset-bottom));
+        padding: 15px 16px calc(28px + env(safe-area-inset-bottom));
         gap: 12px;
+        scroll-padding-bottom: 108px;
         border-radius: 0 0 15px 15px;
       }
       .modal-body .form-row {
@@ -2502,7 +2876,7 @@
 
     <!-- TAB 4: RIWAYAT TRANSAKSI -->
     <section id="tab-jurnal" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+      <div class="card jurnal-toolbar">
         <div class="jurnal-filters">
           <input type="text" id="jurnal-search" placeholder="Cari keterangan / pos..." />
           <select id="jurnal-type-filter">
@@ -2517,9 +2891,8 @@
           </select>
           <select id="jurnal-acc-filter"></select>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="jurnal-toolbar-actions">
           <span id="jurnal-period-badge" class="badge badge-sky">-</span>
-          <button type="button" class="btn btn-primary" data-action="open-tx" data-type="expense">+ Transaksi Baru</button>
         </div>
       </div>
 
@@ -2528,10 +2901,8 @@
           <table class="jurnal-table">
             <thead>
               <tr>
-                <th>Tanggal &amp; Jam</th>
-                <th>Jenis</th>
-                <th>Pos Anggaran</th>
-                <th>Keterangan</th>
+                <th>Tanggal</th>
+                <th>Keterangan &amp; Pos</th>
                 <th>Rekening / Kartu</th>
                 <th style="text-align:right;">Nominal</th>
                 <th style="text-align:center;">Aksi</th>
@@ -2558,7 +2929,6 @@
           <div class="rep-title-wrap">
             <div class="rep-eyebrow" style="font-size:11px; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.06em;">FinFlow Pro &bull; Laporan Siklus Gajian</div>
             <h2 id="rep-title" style="font-size:20px; font-weight:800; margin-top:2px;">Laporan Siklus Ini</h2>
-            <p class="rep-owner" style="font-size:12px; color:var(--text-muted);">Pemilik Akun: Samuel Raskita Sitepu</p>
           </div>
           <div class="rep-status-wrap" style="text-align:right;">
             <span id="rep-status-badge" class="badge badge-emerald">Status: Sehat</span>
@@ -2567,20 +2937,20 @@
         </div>
 
         <div class="kpi-grid tabular">
-          <div style="background:var(--bg-subtle); padding:14px; border-radius:12px; border:1px solid var(--border-color);">
+          <div class="rep-kpi-card rep-kpi-emerald">
             <span style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Total Pemasukan</span>
             <div id="rep-inc" style="font-size:18px; font-weight:800; color:#10b981; margin-top:4px;">Rp 0</div>
             <div id="rep-inc-split" style="font-size:11px; color:var(--text-muted); margin-top:3px;">Gaji: Rp 0 &bull; Lain-Lain: Rp 0</div>
           </div>
-          <div style="background:var(--bg-subtle); padding:14px; border-radius:12px; border:1px solid var(--border-color);">
+          <div class="rep-kpi-card rep-kpi-rose">
             <span style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Total Pengeluaran</span>
             <div id="rep-exp" style="font-size:18px; font-weight:800; color:#f43f5e; margin-top:4px;">Rp 0</div>
           </div>
-          <div style="background:var(--bg-subtle); padding:14px; border-radius:12px; border:1px solid var(--border-color);">
+          <div class="rep-kpi-card rep-kpi-sky">
             <span style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Alokasi Tabungan &amp; Emas</span>
             <div id="rep-sav" style="font-size:18px; font-weight:800; color:#0284c7; margin-top:4px;">Rp 0</div>
           </div>
-          <div style="background:var(--bg-subtle); padding:14px; border-radius:12px; border:1px solid var(--border-color);">
+          <div class="rep-kpi-card rep-kpi-indigo">
             <span style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Selisih Bersih (Net)</span>
             <div id="rep-net" style="font-size:18px; font-weight:800; margin-top:4px;">Rp 0</div>
           </div>
@@ -2618,7 +2988,7 @@
             </table>
           </div>
 
-          <div style="background:var(--bg-subtle); padding:16px; border-radius:12px; border:1px solid var(--border-color); display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="rep-pie-box">
             <div>
               <h4 style="font-size:12px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">Proporsi Pengeluaran &amp; Tabungan</h4>
               <div id="pie-report-box" class="pie-wrapper"></div>
@@ -2635,9 +3005,9 @@
           </div>
           <div class="spinjam-report-box">
             <h4 class="text-shopee" style="font-size:12px; font-weight:800; text-transform:uppercase;">Ringkasan Cicilan SPinjam M1</h4>
-            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"><span>Angsuran Dibayar Siklus Ini</span><strong id="rep-sp-month">Rp 0</strong></div>
-            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"><span>Progres Tenor</span><strong id="rep-sp-tenor" class="text-shopee">0 / 12 Bulan</strong></div>
-            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px; border-top:1px solid rgba(238, 77, 45, 0.25); padding-top:6px;"><span>Sisa Kewajiban Pokok</span><strong id="rep-sp-rem" class="text-shopee">Rp 10.944.000</strong></div>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"><span style="color:var(--text-muted);">Angsuran Dibayar Siklus Ini</span><strong id="rep-sp-month">Rp 0</strong></div>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px;"><span style="color:var(--text-muted);">Progres Tenor</span><strong id="rep-sp-tenor" class="text-shopee">0 / 12 Bulan</strong></div>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12.5px; border-top:1px solid rgba(238, 77, 45, 0.25); padding-top:6px;"><span style="color:var(--text-muted);">Sisa Kewajiban Pokok</span><strong id="rep-sp-rem" class="text-shopee">Rp 10.944.000</strong></div>
           </div>
         </div>
       </div>
@@ -4150,19 +4520,19 @@
         } else {
           recentBody.innerHTML = sortedTxs.slice(0, 6).map(tx => {
             const src = getAccountName(tx.accountId);
-            const dst = tx.targetAccountId ? ` &rarr; ${getAccountName(tx.targetAccountId)}` : '';
-            const color = tx.type === 'income' ? '#10b981' : tx.type === 'expense' ? '#f43f5e' : '#0284c7';
+            const dst = tx.targetAccountId ? ` &rarr; <strong>${escapeHtml(getAccountName(tx.targetAccountId))}</strong>` : '';
+            const amtClass = tx.type === 'income' ? 'tx-amt-income' : tx.type === 'expense' ? 'tx-amt-expense' : 'tx-amt-transfer';
             const prefix = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
             const catLabel = getTxCategoryBadgeHtml(tx);
             return `
               <tr>
-                <td class="rtx-date" style="font-size:12px; color:var(--text-muted); white-space:nowrap;">${escapeHtml(tx.date)}${tx.time ? ` &bull; ${escapeHtml(tx.time)}` : ''}</td>
+                <td class="rtx-date">${escapeHtml(tx.date)}${tx.time ? ` &middot; ${escapeHtml(tx.time)}` : ''}</td>
                 <td class="rtx-desc">
-                  <div style="font-weight:700;">${escapeHtml(tx.note)}</div>
-                  <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">${catLabel}</div>
+                  <div class="rtx-note-title">${escapeHtml(tx.note || '-')}</div>
+                  <div class="rtx-meta-badges">${catLabel}</div>
                 </td>
-                <td class="rtx-acc" style="font-size:12px;">${escapeHtml(src)}${dst}</td>
-                <td class="rtx-amt" style="text-align:right; font-weight:800; color:${color};"><span class="idr-amt">${prefix}${formatIDR(tx.amount)}</span></td>
+                <td class="rtx-acc">${escapeHtml(src)}${dst}</td>
+                <td class="rtx-amt ${amtClass}"><span class="idr-amt">${prefix}${formatIDR(tx.amount)}</span></td>
               </tr>
             `;
           }).join('');
@@ -4365,33 +4735,36 @@
 
         const tbody = document.getElementById('jurnal-tbody');
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr class="table-empty-row"><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">Tidak ada catatan transaksi pada siklus ${escapeHtml(activeCycle ? activeCycle.shortRange : '-')}.</td></tr>`;
+          tbody.innerHTML = `<tr class="table-empty-row"><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">Tidak ada catatan transaksi pada siklus ${escapeHtml(activeCycle ? activeCycle.shortRange : '-')}.</td></tr>`;
           return;
         }
 
         tbody.innerHTML = filtered.map(tx => {
           const src = getAccountName(tx.accountId);
           const dst = tx.targetAccountId ? ` &rarr; <strong>${escapeHtml(getAccountName(tx.targetAccountId))}</strong>` : '';
-          const color = tx.type === 'income' ? '#10b981' : tx.type === 'expense' ? '#f43f5e' : '#0284c7';
+          const amtClass = tx.type === 'income' ? 'tx-amt-income' : tx.type === 'expense' ? 'tx-amt-expense' : 'tx-amt-transfer';
           const prefix = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
           const jenisBadge = getTxTypeBadgeHtml(tx);
           const catHtml = getTxCategoryBadgeHtml(tx);
-          const timeHtml = tx.time
-            ? `<div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-top:2px;">${escapeHtml(tx.time)}</div>`
-            : `<div style="font-size:11px; color:var(--text-muted); opacity:0.6; margin-top:2px;">--:--</div>`;
+          let metaBadgesHtml = catHtml;
+          if (tx.category === 'Penyesuaian') {
+            metaBadgesHtml = jenisBadge;
+          } else if (tx.type === 'expense') {
+            metaBadgesHtml = `${catHtml} ${jenisBadge}`;
+          } else if (tx.type === 'income' && !isPaydayTransaction(tx) && getIncomeCategoryType(tx.category) !== 'Gaji') {
+            metaBadgesHtml = `${jenisBadge} ${catHtml}`;
+          }
           return `
             <tr>
-              <td class="j-date" style="font-size:12px; color:var(--text-muted); white-space:nowrap;">
-                <div style="font-weight:700; color:var(--text-main);">${escapeHtml(tx.date)}</div>
-                ${timeHtml}
+              <td class="j-date">${escapeHtml(tx.date)}${tx.time ? ` &middot; ${escapeHtml(tx.time)}` : ''}</td>
+              <td class="j-desc">
+                <div class="j-note-title">${escapeHtml(tx.note || '-')}</div>
+                <div class="j-meta-badges">${metaBadgesHtml}</div>
               </td>
-              <td class="j-jenis">${jenisBadge}</td>
-              <td class="j-cat" style="font-size:12px; font-weight:600;">${catHtml}</td>
-              <td class="j-note" style="font-weight:600;">${escapeHtml(tx.note)}</td>
-              <td class="j-acc" style="font-size:12px;">${escapeHtml(src)}${dst}</td>
-              <td class="j-amt" style="text-align:right; font-weight:800; color:${color};"><span class="idr-amt">${prefix}${formatIDR(tx.amount)}</span></td>
-              <td class="j-act" style="text-align:center; white-space:nowrap;">
-                <div style="display:inline-flex; gap:6px; justify-content:center; align-items:center;">
+              <td class="j-acc">${escapeHtml(src)}${dst}</td>
+              <td class="j-amt ${amtClass}"><span class="idr-amt">${prefix}${formatIDR(tx.amount)}</span></td>
+              <td class="j-act">
+                <div class="j-act-btns">
                   <button type="button" class="btn btn-sm btn-sky" data-action="edit-tx" data-id="${escapeHtml(tx.id)}">Edit</button>
                   <button type="button" class="btn btn-sm btn-danger" data-action="delete-tx" data-id="${escapeHtml(tx.id)}">Hapus</button>
                 </div>
@@ -4527,17 +4900,17 @@
           const badge = groupLabelMap[a.group] || '<span class="badge badge-sky">Akun</span>';
           return `
             <div class="card wallet-card tabular">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+              <div class="wallet-head">
+                <div class="wallet-ident">
                   <span class="wallet-num">${idx + 1}</span>
-                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0;">
-                    <span style="font-size:15px; font-weight:800;">${escapeHtml(a.name)}</span>
-                    ${badge}
+                  <div class="wallet-title-group">
+                    <div class="wallet-name">${escapeHtml(a.name)}</div>
+                    <div class="wallet-meta-row">${badge}</div>
                   </div>
                 </div>
-                <div style="text-align:right; flex-shrink:0;">
-                  <div style="font-size:10.5px; color:var(--text-muted); text-transform:uppercase;">Saldo Saat Ini</div>
-                  <div id="wallet_cur_${escapeHtml(a.id)}" class="idr-amt" style="font-size:17px; font-weight:800; color:${curBal < 0 ? '#f43f5e' : 'var(--text-main)'};">${formatIDR(curBal)}</div>
+                <div class="wallet-balance-wrap">
+                  <div class="wallet-balance-label">Saldo Saat Ini</div>
+                  <div id="wallet_cur_${escapeHtml(a.id)}" class="wallet-balance-val idr-amt" style="color:${curBal < 0 ? '#f43f5e' : 'var(--text-main)'};">${formatIDR(curBal)}</div>
                 </div>
               </div>
               <div class="inline-edit-row hidden">
@@ -4547,9 +4920,10 @@
                   <button type="button" class="btn btn-sm btn-ghost" data-action="save-acc-initial" data-acc-id="${escapeHtml(a.id)}" style="white-space:nowrap;">Simpan</button>
                 </div>
               </div>
-              <div class="inline-edit-row" style="padding-top:12px;">
+              <div class="wallet-footer">
+                <span class="wallet-init-note">Saldo awal: <strong class="idr-amt">${formatIDR(initBal)}</strong></span>
                 <button type="button" class="btn btn-edit-saldo" data-action="open-edit-balance" data-acc-id="${escapeHtml(a.id)}">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                   <span>Edit Saldo</span>
                 </button>
               </div>
@@ -4611,9 +4985,10 @@
                   </div>
                 </div>
 
-                <div class="inline-edit-row" style="padding-top:12px; border-top-color:#334155;">
+                <div class="wallet-footer" style="border-top-color:#334155;">
+                  <span style="font-size:11.5px; color:#94a3b8;">Penyesuaian tagihan riil</span>
                   <button type="button" class="btn btn-edit-cc" data-action="open-edit-cc-debt">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                     <span>Edit Tagihan</span>
                   </button>
                 </div>
@@ -4769,25 +5144,115 @@
         }).join('');
       }
 
-      // Modal Helpers (iOS Safari scroll-safe)
+      // Modal Helpers (iOS Safari background scroll-lock + visualViewport focus safety)
+      let lockedModalScrollY = null;
+      let modalFocusTimerA = null;
+      let modalFocusTimerB = null;
+
+      function lockBodyScrollForModal() {
+        if (!document.body || !document.body.classList) return;
+        if (document.body.classList.contains('modal-open')) return;
+        lockedModalScrollY = typeof window.scrollY === 'number'
+          ? window.scrollY
+          : (typeof window.pageYOffset === 'number' ? window.pageYOffset : 0);
+        if (document.body.style && typeof document.body.style.setProperty === 'function') {
+          document.body.style.setProperty('top', `${-lockedModalScrollY}px`);
+        }
+        document.body.classList.add('modal-open');
+      }
+
+      function unlockBodyScrollIfNoModal() {
+        if (!document.body || !document.body.classList) return;
+        if (document.querySelectorAll('.modal-backdrop:not(.hidden)').length > 0) return;
+        const restoreY = typeof lockedModalScrollY === 'number' ? lockedModalScrollY : 0;
+        lockedModalScrollY = null;
+        document.body.classList.remove('modal-open');
+        if (document.body.style && typeof document.body.style.removeProperty === 'function') {
+          document.body.style.removeProperty('top');
+        }
+        if (typeof window.scrollTo === 'function') {
+          window.scrollTo(0, restoreY);
+        }
+      }
+
       function syncModalViewportHeight() {
         const vv = typeof window !== 'undefined' ? window.visualViewport : null;
         if (!vv || !vv.height) return;
-        const maxH = Math.max(240, Math.floor(vv.height - 24));
-        document.querySelectorAll('.modal-backdrop:not(.hidden) .modal-box').forEach(box => {
+        const vvTop = Math.max(0, Math.round(vv.offsetTop || 0));
+        const vvH = Math.max(240, Math.round(vv.height));
+        const maxH = Math.max(220, Math.floor(vv.height - 16));
+        document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(backdrop => {
+          if (backdrop && backdrop.style && typeof backdrop.style.setProperty === 'function') {
+            backdrop.style.setProperty('--vv-top', `${vvTop}px`);
+            backdrop.style.setProperty('--vv-height', `${vvH}px`);
+          }
+          const box = backdrop.querySelector('.modal-box');
           if (box && box.style && typeof box.style.setProperty === 'function') {
             box.style.setProperty('--modal-max-h', `${maxH}px`);
           }
         });
       }
 
+      function ensureModalInputVisible(target) {
+        if (!target || typeof target.closest !== 'function') return;
+        const modalBody = target.closest('.modal-body');
+        const backdrop = target.closest('.modal-backdrop');
+        if (!modalBody || !backdrop || backdrop.classList.contains('hidden')) return;
+        syncModalViewportHeight();
+        if (document.body && document.body.classList && document.body.classList.contains('modal-open') && typeof window.scrollY === 'number' && window.scrollY !== 0 && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, 0);
+        }
+        if (typeof target.getBoundingClientRect === 'function' && typeof modalBody.getBoundingClientRect === 'function') {
+          const bRect = modalBody.getBoundingClientRect();
+          const tRect = target.getBoundingClientRect();
+          if (bRect.height > 0 && tRect.height > 0) {
+            const topPad = 24;
+            const bottomPad = 32;
+            if (tRect.bottom > bRect.bottom - bottomPad) {
+              modalBody.scrollTop += (tRect.bottom - (bRect.bottom - bottomPad));
+              return;
+            }
+            if (tRect.top < bRect.top + topPad) {
+              modalBody.scrollTop = Math.max(0, modalBody.scrollTop - ((bRect.top + topPad) - tRect.top));
+              return;
+            }
+          }
+        }
+        if (typeof target.scrollIntoView === 'function') {
+          try {
+            target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          } catch (err) {
+            target.scrollIntoView(false);
+          }
+        }
+      }
+
       if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
         window.visualViewport.addEventListener('resize', syncModalViewportHeight);
+        window.visualViewport.addEventListener('scroll', syncModalViewportHeight);
       }
+
+      document.addEventListener('focusin', function(e) {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (!target.closest('.modal-body')) return;
+        const tag = (target.tagName || '').toUpperCase();
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return;
+        if (modalFocusTimerA) clearTimeout(modalFocusTimerA);
+        if (modalFocusTimerB) clearTimeout(modalFocusTimerB);
+        syncModalViewportHeight();
+        modalFocusTimerA = setTimeout(() => {
+          if (document.activeElement === target) ensureModalInputVisible(target);
+        }, 70);
+        modalFocusTimerB = setTimeout(() => {
+          if (document.activeElement === target) ensureModalInputVisible(target);
+        }, 280);
+      });
 
       function openModal(id) {
         const el = document.getElementById(id);
         if (!el) return;
+        lockBodyScrollForModal();
         el.classList.remove('hidden');
         el.scrollTop = 0;
         const bodyEl = el.querySelector('.modal-body');
@@ -4798,6 +5263,8 @@
       function closeModal(id) {
         const el = document.getElementById(id);
         if (!el) return;
+        if (modalFocusTimerA) { clearTimeout(modalFocusTimerA); modalFocusTimerA = null; }
+        if (modalFocusTimerB) { clearTimeout(modalFocusTimerB); modalFocusTimerB = null; }
         const active = document.activeElement;
         if (active && typeof el.contains === 'function' && el.contains(active) && typeof active.blur === 'function') {
           active.blur();
@@ -4805,11 +5272,16 @@
         el.scrollTop = 0;
         const bodyEl = el.querySelector('.modal-body');
         if (bodyEl) bodyEl.scrollTop = 0;
+        if (el.style && typeof el.style.removeProperty === 'function') {
+          el.style.removeProperty('--vv-top');
+          el.style.removeProperty('--vv-height');
+        }
         const boxEl = el.querySelector('.modal-box');
         if (boxEl && boxEl.style && typeof boxEl.style.removeProperty === 'function') {
           boxEl.style.removeProperty('--modal-max-h');
         }
         el.classList.add('hidden');
+        unlockBodyScrollIfNoModal();
       }
 
       function updateIncomeHintUI(options) {
