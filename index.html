@@ -779,6 +779,7 @@
     .badge-violet { background: #ede9fe; color: #5b21b6; }
     .badge-indigo { background: #e0e7ff; color: #3730a3; }
     .badge-shopee { background: #ffedd5; color: #9a260c; border: 1px solid #fdba74; }
+    .badge-slate { background: #e2e8f0; color: #334155; }
     html.dark .badge-emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
     html.dark .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
     html.dark .badge-rose { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
@@ -786,6 +787,7 @@
     html.dark .badge-violet { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
     html.dark .badge-indigo { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
     html.dark .badge-shopee { background: rgba(238, 77, 45, 0.22); color: #fed7aa; border-color: rgba(251, 146, 60, 0.45); }
+    html.dark .badge-slate { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
 
     /* Tables */
     .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1119,16 +1121,92 @@
       padding: 7px 10px;
     }
 
+    /* Tracker Harian: Kartu Daftar Transaksi Tanggal Ini (seragam dengan Riwayat Transaksi) */
+    .cal-day-tx-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+      grid-template-areas:
+        "date jenis"
+        "note amt"
+        "cat acc";
+      gap: 6px 10px;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    .cal-day-tx-card > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .cal-day-tx-card .tx-card-date {
+      grid-area: date;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-day-tx-card .tx-card-jenis {
+      grid-area: jenis;
+      justify-self: end;
+      text-align: right;
+    }
+    .cal-day-tx-card .tx-card-note {
+      grid-area: note;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .cal-day-tx-card .tx-card-amt {
+      grid-area: amt;
+      justify-self: end;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cal-day-tx-card .tx-card-cat {
+      grid-area: cat;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .cal-day-tx-card .tx-card-acc {
+      grid-area: acc;
+      justify-self: end;
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100%;
+      max-width: 100vw;
       background: rgba(2, 6, 23, 0.68);
       z-index: 50;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-sizing: border-box;
     }
     .modal-box {
       background: var(--bg-surface);
@@ -1136,10 +1214,15 @@
       border: 1px solid var(--border-color);
       border-radius: 18px;
       width: 100%;
-      max-width: 500px;
+      min-width: 0;
+      max-width: min(500px, 100%);
       max-height: 90vh;
+      max-height: 90dvh;
+      margin: auto;
       overflow-y: auto;
+      overflow-x: hidden;
       box-shadow: var(--shadow-lg);
+      box-sizing: border-box;
     }
     .modal-head {
       padding: 16px 20px;
@@ -1148,9 +1231,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
       position: sticky;
       top: 0;
       z-index: 2;
+    }
+    .modal-head h3 {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .modal-close {
       background: transparent;
@@ -1158,7 +1250,9 @@
       color: #94a3b8;
       font-size: 20px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 4px 8px;
+      line-height: 1;
+      flex-shrink: 0;
     }
     .modal-close:hover { color: #ffffff; }
     .modal-body {
@@ -1166,15 +1260,36 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+    .modal-body > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      width: 100%;
+      min-width: 0;
     }
 
     /* Form Inputs */
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: end; }
-    @media (min-width: 520px) { .form-row { grid-template-columns: 1fr 1fr; } }
-    label.field-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; width: 100%; }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: end; width: 100%; min-width: 0; }
+    @media (min-width: 520px) { .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    label.field-label { font-size: 12px; font-weight: 700; color: var(--text-muted); max-width: 100%; }
     input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+      display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
@@ -1209,11 +1324,19 @@
 
     .type-selector {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
     .type-pill {
-      padding: 9px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      max-width: 100%;
+      padding: 9px 6px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
@@ -1221,11 +1344,17 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
     }
     .type-pill.active-expense { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
     .type-pill.active-income { background: #d1fae5; border-color: #10b981; color: #065f46; }
     .type-pill.active-transfer { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+    html.dark .type-pill.active-expense { background: rgba(244, 63, 94, 0.22); border-color: #fb7185; color: #fecdd3; }
+    html.dark .type-pill.active-income { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #a7f3d0; }
+    html.dark .type-pill.active-transfer { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; color: #bae6fd; }
 
     /* Toast */
     .toast {
@@ -1807,9 +1936,59 @@
       .jurnal-table .j-jenis { grid-area: jenis; justify-self: end; text-align: right; }
       .jurnal-table .j-note { grid-area: note; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }
       .jurnal-table .j-amt { grid-area: amt; justify-self: end; text-align: right; font-size: 14px; font-weight: 800; white-space: nowrap; }
-      .jurnal-table .j-cat { grid-area: cat; font-size: 11.5px; overflow-wrap: anywhere; }
+      .jurnal-table .j-cat { grid-area: cat; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 11.5px; overflow-wrap: anywhere; }
       .jurnal-table .j-acc { grid-area: acc; justify-self: end; text-align: right; font-size: 11.5px; color: var(--text-muted); }
       .jurnal-table .j-act { grid-area: act; padding-top: 8px; border-top: 1px dashed var(--border-color); display: flex; justify-content: flex-end; }
+
+      /* Mobile / iPhone Modal Fixes (<= 640px) */
+      .modal-backdrop {
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        align-items: center;
+      }
+      .modal-box {
+        width: 100%;
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 16px;
+      }
+      .modal-head {
+        padding: 14px 16px;
+      }
+      .modal-head h3 {
+        font-size: clamp(14px, 4vw, 15.5px) !important;
+      }
+      .modal-body {
+        padding: 15px 16px 16px;
+        gap: 12px;
+      }
+      .modal-body .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .modal-body input[type="date"],
+      .modal-body input[type="time"],
+      .modal-body select {
+        min-height: 44px;
+      }
+      .type-selector {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .type-pill {
+        padding: 9px 4px;
+        font-size: clamp(10.5px, 2.85vw, 12px);
+      }
+      .modal-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .modal-actions .btn {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 8px;
+        font-size: clamp(11.5px, 3.2vw, 13px);
+      }
 
       /* Tab Anggaran Mobile Card List */
       .budget-card-wrap {
@@ -2579,7 +2758,7 @@
           <input type="text" id="tx-note" required placeholder="Contoh: Makan siang / Jajanin Yuka / Beli kebutuhan kost" />
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-action="close-modal" data-target="modal-tx">Batal</button>
           <button type="submit" id="tx-submit-btn" class="btn btn-primary">Simpan Transaksi</button>
         </div>
@@ -2610,7 +2789,7 @@
             <input type="text" inputmode="numeric" id="sp-pay-amt" data-currency="true" data-allow-empty="true" value="Rp 912.000" placeholder="Contoh: Rp 912.000" required />
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-action="close-modal" data-target="modal-spinjam">Batal</button>
           <button type="submit" class="btn btn-shopee-solid">Bayar Angsuran Sekarang</button>
         </div>
@@ -2641,7 +2820,7 @@
             <input type="text" inputmode="numeric" id="cc-pay-amt" data-currency="true" data-allow-empty="true" placeholder="Contoh: Rp 500.000" required />
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-action="close-modal" data-target="modal-ccpay">Batal</button>
           <button type="submit" class="btn" style="background:#f59e0b; color:#0f172a;">Lunasi Tagihan Kartu Kredit</button>
         </div>
@@ -2707,7 +2886,7 @@
           </div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-action="close-modal" data-target="modal-edit-balance">Batal</button>
           <button type="submit" class="btn btn-primary">Simpan Saldo Riil</button>
         </div>
@@ -2754,7 +2933,7 @@
           </div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-action="close-modal" data-target="modal-edit-cc-debt">Batal</button>
           <button type="submit" class="btn" style="background:#f59e0b; color:#0f172a;">Simpan Tagihan Riil</button>
         </div>
@@ -3925,25 +4104,13 @@
             const dst = tx.targetAccountId ? ` &rarr; ${getAccountName(tx.targetAccountId)}` : '';
             const color = tx.type === 'income' ? '#10b981' : tx.type === 'expense' ? '#f43f5e' : '#0284c7';
             const prefix = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
-            const isAdj = tx.category === 'Penyesuaian';
-            const isAnchor = isPaydayTransaction(tx);
-            const catLabel = isAdj
-              ? '<span class="badge badge-amber">Penyesuaian</span>'
-              : tx.type === 'income'
-                ? (() => {
-                    const grp = getIncomeCategoryType(tx.category);
-                    if (isAnchor) return '<span class="badge badge-emerald">Gajian &bull; Awal Siklus</span>';
-                    return grp === 'Gaji'
-                      ? '<span class="badge badge-emerald">Gaji</span>'
-                      : '<span class="badge badge-sky">Lain-Lain</span>';
-                  })()
-                : escapeHtml(tx.category);
+            const catLabel = getTxCategoryBadgeHtml(tx);
             return `
               <tr>
                 <td class="rtx-date" style="font-size:12px; color:var(--text-muted); white-space:nowrap;">${escapeHtml(tx.date)}${tx.time ? ` &bull; ${escapeHtml(tx.time)}` : ''}</td>
                 <td class="rtx-desc">
                   <div style="font-weight:700;">${escapeHtml(tx.note)}</div>
-                  <div style="font-size:11px; color:var(--text-muted);">${catLabel}</div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">${catLabel}</div>
                 </td>
                 <td class="rtx-acc" style="font-size:12px;">${escapeHtml(src)}${dst}</td>
                 <td class="rtx-amt" style="text-align:right; font-weight:800; color:${color};"><span class="idr-amt">${prefix}${formatIDR(tx.amount)}</span></td>
@@ -4026,24 +4193,85 @@
           listEl.innerHTML = `<div style="text-align:center; padding:24px 10px; font-size:12px; color:var(--text-muted);">Belum ada transaksi pada tanggal ini.</div>`;
         } else {
           listEl.innerHTML = dayTxs.map(tx => {
+            const src = getAccountName(tx.accountId);
+            const dst = tx.targetAccountId ? ` &rarr; <strong>${escapeHtml(getAccountName(tx.targetAccountId))}</strong>` : '';
             const c = tx.type === 'income' ? '#10b981' : tx.type === 'expense' ? '#f43f5e' : '#0284c7';
             const p = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
-            const dayCat = tx.category === 'Penyesuaian'
-              ? 'Penyesuaian'
-              : tx.type === 'income'
-                ? (isPaydayTransaction(tx) ? 'Gajian (Awal Siklus)' : getIncomeCategoryType(tx.category))
-                : tx.category;
+            const jenisBadge = getTxTypeBadgeHtml(tx);
+            const catHtml = getTxCategoryBadgeHtml(tx);
+            const dateLabel = escapeHtml(tx.date || selectedCalDate);
+            const timeLabel = tx.time ? ` &bull; ${escapeHtml(tx.time)}` : '';
             return `
-              <div class="acc-item tabular">
-                <div style="min-width:0; flex:1;">
-                  <div style="font-size:12.5px; font-weight:700; overflow-wrap:anywhere;">${escapeHtml(tx.note)}</div>
-                  <div style="font-size:11px; color:var(--text-muted); overflow-wrap:anywhere;">${tx.time ? `${escapeHtml(tx.time)} &bull; ` : ''}${escapeHtml(dayCat)} &bull; ${escapeHtml(getAccountName(tx.accountId))}</div>
-                </div>
-                <div class="idr-amt" style="font-size:12.5px; font-weight:800; color:${c}; flex-shrink:0;">${p}${formatIDR(tx.amount)}</div>
+              <div class="cal-day-tx-card tabular">
+                <div class="tx-card-date"><strong style="color:var(--text-main);">${dateLabel}</strong>${timeLabel}</div>
+                <div class="tx-card-jenis">${jenisBadge}</div>
+                <div class="tx-card-note">${escapeHtml(tx.note)}</div>
+                <div class="tx-card-amt" style="color:${c};"><span class="idr-amt">${p}${formatIDR(tx.amount)}</span></div>
+                <div class="tx-card-cat">${catHtml}</div>
+                <div class="tx-card-acc">${escapeHtml(src)}${dst}</div>
               </div>
             `;
           }).join('');
         }
+      }
+
+      function getTxTypeBadgeHtml(tx) {
+        const badgeMap = {
+          expense: '<span class="badge badge-rose">Pengeluaran</span>',
+          income: '<span class="badge badge-emerald">Pemasukan</span>',
+          transfer: '<span class="badge badge-sky">Transfer</span>',
+          cc_payment: '<span class="badge badge-amber">Bayar Kartu Kredit</span>'
+        };
+        const isAdj = tx && tx.category === 'Penyesuaian';
+        const isCcAdj = isAdj && tx.accountId === state.creditCard.id;
+        if (isCcAdj) {
+          return tx.type === 'expense'
+            ? '<span class="badge badge-rose">Penyesuaian Tagihan (+)</span>'
+            : '<span class="badge badge-emerald">Penyesuaian Tagihan (-)</span>';
+        }
+        if (isAdj) {
+          return tx.type === 'income'
+            ? '<span class="badge badge-emerald">Penyesuaian (+)</span>'
+            : '<span class="badge badge-rose">Penyesuaian (-)</span>';
+        }
+        return badgeMap[tx.type] || escapeHtml(tx.type);
+      }
+
+      function getExpenseCategoryBadgeClass(tx) {
+        const cat = String(tx && tx.category ? tx.category : '').trim().toLowerCase();
+        if (tx && (tx.isSPinjamPayment || cat.includes('spinjam') || cat.includes('macbook'))) return 'badge-shopee';
+        if (cat.includes('orang tua') || cat.includes('ortu')) return 'badge-violet';
+        if (cat.includes('kost')) return 'badge-indigo';
+        if (cat.includes('makan') || cat.includes('bensin')) return 'badge-amber';
+        if (cat.includes('utilitas') || cat.includes('gaya hidup')) return 'badge-rose';
+        return 'badge-slate';
+      }
+
+      function getTxCategoryBadgeHtml(tx) {
+        if (!tx) return '';
+        if (tx.category === 'Penyesuaian') {
+          return '<span class="badge badge-amber">Penyesuaian</span>';
+        }
+        if (tx.type === 'income') {
+          const grp = getIncomeCategoryType(tx.category);
+          const isAnchor = isPaydayTransaction(tx);
+          const grpBadge = isAnchor
+            ? '<span class="badge badge-emerald">Gajian &bull; Awal Siklus</span>'
+            : grp === 'Gaji'
+              ? '<span class="badge badge-emerald">Gaji</span>'
+              : '<span class="badge badge-sky">Lain-Lain</span>';
+          const extra = tx.category && tx.category !== grp
+            ? ` <span style="font-size:11px; color:var(--text-muted);">(${escapeHtml(tx.category)})</span>`
+            : '';
+          return grpBadge + extra;
+        }
+        if (tx.type === 'transfer') {
+          return `<span class="badge badge-sky">${escapeHtml(tx.category || 'Transfer / Alokasi Rutin')}</span>`;
+        }
+        if (tx.type === 'cc_payment') {
+          return `<span class="badge badge-amber">${escapeHtml(tx.category || 'Pelunasan Kartu Kredit BCA')}</span>`;
+        }
+        return `<span class="badge ${getExpenseCategoryBadgeClass(tx)}">${escapeHtml(tx.category || 'Lainnya')}</span>`;
       }
 
       function renderJurnal(activeCycle, cycleTxs) {
@@ -4092,44 +4320,13 @@
           return;
         }
 
-        const badgeMap = {
-          expense: '<span class="badge badge-rose">Pengeluaran</span>',
-          income: '<span class="badge badge-emerald">Pemasukan</span>',
-          transfer: '<span class="badge badge-sky">Transfer</span>',
-          cc_payment: '<span class="badge badge-amber">Bayar Kartu Kredit</span>'
-        };
-
         tbody.innerHTML = filtered.map(tx => {
           const src = getAccountName(tx.accountId);
           const dst = tx.targetAccountId ? ` &rarr; <strong>${escapeHtml(getAccountName(tx.targetAccountId))}</strong>` : '';
           const color = tx.type === 'income' ? '#10b981' : tx.type === 'expense' ? '#f43f5e' : '#0284c7';
           const prefix = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
-          const isAdj = tx.category === 'Penyesuaian';
-          const isCcAdj = isAdj && tx.accountId === state.creditCard.id;
-          const isAnchor = isPaydayTransaction(tx);
-          const jenisBadge = isCcAdj
-            ? (tx.type === 'expense'
-                ? '<span class="badge badge-rose">Penyesuaian Tagihan (+)</span>'
-                : '<span class="badge badge-emerald">Penyesuaian Tagihan (-)</span>')
-            : isAdj
-              ? (tx.type === 'income'
-                  ? '<span class="badge badge-emerald">Penyesuaian (+)</span>'
-                  : '<span class="badge badge-rose">Penyesuaian (-)</span>')
-              : (badgeMap[tx.type] || tx.type);
-          const catHtml = isAdj
-            ? '<span class="badge badge-amber">Penyesuaian</span>'
-            : tx.type === 'income'
-              ? (() => {
-                  const grp = getIncomeCategoryType(tx.category);
-                  const grpBadge = isAnchor
-                    ? '<span class="badge badge-emerald">Gajian &bull; Awal Siklus</span>'
-                    : grp === 'Gaji'
-                      ? '<span class="badge badge-emerald">Gaji</span>'
-                      : '<span class="badge badge-sky">Lain-Lain</span>';
-                  const extra = tx.category && tx.category !== grp ? ` <span style="font-size:11px; color:var(--text-muted);">(${escapeHtml(tx.category)})</span>` : '';
-                  return grpBadge + extra;
-                })()
-              : escapeHtml(tx.category);
+          const jenisBadge = getTxTypeBadgeHtml(tx);
+          const catHtml = getTxCategoryBadgeHtml(tx);
           const timeHtml = tx.time
             ? `<div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-top:2px;">${escapeHtml(tx.time)}</div>`
             : `<div style="font-size:11px; color:var(--text-muted); opacity:0.6; margin-top:2px;">--:--</div>`;
